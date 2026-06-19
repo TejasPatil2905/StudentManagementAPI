@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using StudentManagementAPI1.Data;
 using System.Text;
+//Tejas Patil
 
 namespace StudentManagementAPI1
 {
@@ -85,8 +86,8 @@ namespace StudentManagementAPI1
 
             app.UseHttpsRedirection();
 
-            app.UseAuthentication();   // IMPORTANT: Authentication pehle
-            app.UseAuthorization();    // phir Authorization
+            app.UseAuthentication();  
+            app.UseAuthorization();    
 
             app.MapControllers();
 
