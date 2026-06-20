@@ -3,7 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using StudentManagementAPI1.Data;
 using System.Text;
-//Tejas Patil
+
 
 namespace StudentManagementAPI1
 {
@@ -52,7 +52,7 @@ namespace StudentManagementAPI1
                 });
             });
 
-            // 4. JWT Authentication setup
+           
             var jwtKey = builder.Configuration["Jwt:Key"]!;
             builder.Services.AddAuthentication(options =>
             {
@@ -77,7 +77,7 @@ namespace StudentManagementAPI1
 
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
+           
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
