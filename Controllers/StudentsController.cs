@@ -10,7 +10,7 @@ namespace StudentManagementAPI1.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
-    [Authorize]   // <-- Pura controller protected hai, JWT zaroori hai
+    [Authorize]  
     public class StudentsController : ControllerBase
     {
         private readonly AppDbContext _context;
@@ -20,7 +20,7 @@ namespace StudentManagementAPI1.Controllers
             _context = context;
         }
 
-        // Helper: JWT token se current logged-in user ka Id nikalna
+      
         private int GetCurrentUserId()
         {
             var userIdClaim = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -84,7 +84,7 @@ namespace StudentManagementAPI1.Controllers
                 Name = dto.Name,
                 Email = dto.Email,
                 Phone = dto.Phone,
-                CreatedBy = GetCurrentUserId(),   // <-- JWT token se aaya hua user id
+                CreatedBy = GetCurrentUserId(), 
                 CreatedAt = DateTime.UtcNow,
                 UpdatedAt = DateTime.UtcNow
             };
@@ -107,7 +107,7 @@ namespace StudentManagementAPI1.Controllers
             student.Name = dto.Name;
             student.Email = dto.Email;
             student.Phone = dto.Phone;
-            student.UpdatedAt = DateTime.UtcNow;   // <-- update timestamp refresh
+            student.UpdatedAt = DateTime.UtcNow;
 
             await _context.SaveChangesAsync();
 

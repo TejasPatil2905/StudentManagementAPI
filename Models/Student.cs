@@ -19,7 +19,6 @@ namespace StudentManagementAPI1.Models
         [MaxLength(15)]
         public string? Phone { get; set; }
 
-        // Foreign key - kisne create kiya
         public int CreatedBy { get; set; }
 
         [ForeignKey("CreatedBy")]

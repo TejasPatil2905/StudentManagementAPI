@@ -16,7 +16,7 @@ namespace StudentManagementAPI1.Data
         {
             base.OnModelCreating(modelBuilder);
 
-            //dummy users
+            //users
             modelBuilder.Entity<User>().HasData(
                 new User
                 {
